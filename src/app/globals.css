@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4efe6;
+  --color-paper-raised: #faf7f1;
+  --color-plinth: #e9e2d3;
+  --color-ink: #1c1a16;
+  --color-ink-soft: #5c564b;
+  --color-ink-faint: #8f887a;
+  --color-rule: #1c1a1624;
+  --color-accent: #a83f26;
+  --color-accent-wash: #a83f2614;
+  --color-cool: #5d6f7c;
+
+  --font-display: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: var(--font-sans-face), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-drift-up: drift-up 90s linear infinite;
+  --animate-drift-down: drift-down 110s linear infinite;
+  --animate-breathe: breathe 1.6s ease-in-out infinite;
+
+  @keyframes drift-up {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @keyframes drift-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Paper: a warm ground with a faint printed grain, so tiles read as objects laid on it. */
+  body {
+    background-color: var(--color-paper);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Text buttons set inside metadata lines keep that line's casing. */
+  button {
+    text-transform: inherit;
+  }
+
+  button,
+  [role="button"],
+  [role="radio"],
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@layer components {
+  /* Catalogue-card metadata: small, tracked, monospaced. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-soft);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 40;
+    font-weight: 380;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 2px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.18s,
+      color 0.18s,
+      border-color 0.18s,
+      transform 0.18s var(--ease-out-soft);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .btn-quiet {
+    border-color: var(--color-rule);
+    color: var(--color-ink);
+  }
+  .btn-quiet:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .btn-accent {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-paper-raised);
+  }
+  .btn-accent:hover:not(:disabled) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.18s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding: 0 0.3rem;
+    border: 1px solid var(--color-rule);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: var(--color-paper-raised);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-ink);
+  }
+
+  /* Range input drawn as a hairline with a solid ink thumb. */
+  .slider {
+    appearance: none;
+    width: 100%;
+    height: 1.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 1px;
+    background: var(--color-ink);
+  }
+  .slider::-moz-range-track {
+    height: 1px;
+    background: var(--color-ink);
+  }
+  .slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: -0.4375rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-ink);
+    transition: transform 0.15s var(--ease-out-soft);
+  }
+  .slider::-moz-range-thumb {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  .slider:hover::-webkit-slider-thumb,
+  .slider:focus-visible::-webkit-slider-thumb {
+    transform: scale(1.25);
+    background: var(--color-accent);
+  }
+  /* Two sliders stacked on one track form a range; only the thumbs take the pointer. */
+  .slider-dual {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .slider-dual::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+  .slider-dual::-moz-range-thumb {
+    pointer-events: auto;
+  }
+  .slider-dual + .slider-dual::-webkit-slider-runnable-track {
+    background: transparent;
+  }
+  .slider-dual + .slider-dual::-moz-range-track {
+    background: transparent;
+  }
+
+  .slider:focus-visible {
+    outline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
