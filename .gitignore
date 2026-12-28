@@ -11,3 +11,6 @@ next-env.d.ts
 tsconfig.tsbuildinfo
 data/lab/logs/
 AGENTS.md
+
+.vercel
+.env*
