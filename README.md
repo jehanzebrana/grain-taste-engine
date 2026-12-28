@@ -5,7 +5,6 @@ real pieces pick from a moodboard, swipe, or choose between two and the system b
 profile you can inspect, edit, and browse the catalog through. Nothing in the engine knows a style
 name, a period, or a material: it sees one vector per image and a log of what you did.
 
-- **Live demo:** https://grain-taste-engine.vercel.app
 - **The evidence, rendered:** the `/lab` page of the demo shows every experiment below as charts.
 
 ![The four screens: moodboard, swipe, profile, explore](docs/screens.png)
@@ -25,7 +24,7 @@ The shipped policy end to end reaches **0.38** P@20 after 60 s, and stays ahead 
 selection at every noise level tested (0.44 / 0.38 / 0.26 vs 0.34 / 0.27 / 0.20 for Rocchio as
 simulated designers get less consistent).
 
-These are comparisons between approaches on simulated designers, not claims about real ones — see
+These are comparisons between approaches on simulated designers, not claims about real ones; see
 [Limits](#limits).
 
 ## How it works
@@ -47,10 +46,10 @@ Fourier feature map of the image embedding. Every reaction is then a noisy *line
 | like / pass / love | `φ(x)·w ≈ +1 / −1 / +1.6` |
 | duel, a over b | `(φ(a) − φ(b))·w ≈ +1` |
 | moodboard tile picked | `φ(x)·w ≈ +1` |
-| moodboard tile not picked | `φ(x)·w ≈ −0.3`, very noisy — not chosen is weak evidence, but ignoring it entirely was measurably worse |
+| moodboard tile not picked | `φ(x)·w ≈ −0.3`, very noisy. Not chosen is weak evidence, but ignoring it entirely was measurably worse |
 
 So one closed-form posterior covers all three, solved in the dual as an `n × n` Cholesky where `n`
-is the number of observations (a few hundred at most) — independent of catalog size.
+is the number of observations (a few hundred at most), independent of catalog size.
 
 **The backend is stateless.** The browser owns the interaction log and sends it with every request;
 the server rebuilds the posterior from scratch. That removes the session store, makes undo a matter
@@ -62,11 +61,11 @@ leaves on the data) in `O(n² + nm)`.
 
 **Profiles are made of real pieces.** Positive reactions are agglomeratively clustered and each
 cluster is summarised by its medoid, never an average vector. Because the posterior mean is a sum of
-one term per reaction, each facet owns an exact share of every score — that is what the profile's
+one term per reaction, each facet owns an exact share of every score. That is what the profile's
 weight sliders scale, and how a recommendation can name the choices it came from.
 
 **Words describe; they do not model.** Descriptors on the profile ("gilding, opulent, velvet") come
-from image–text similarity against an open vocabulary of 84 material, form, surface, colour and
+from image-text similarity against an open vocabulary of 84 material, form, surface, colour and
 character terms, standardised per term. They are used to label facets and as optional steering
 nudges on the prior mean. There are no style categories anywhere.
 
@@ -124,11 +123,11 @@ scored by OpenAI CLIP's text encoder. Simulated designers are inconsistent on pu
 | Bayesian linear model, LinTS / LinUCB | Same single-direction limit; far behind the kernel model with equal data |
 | Logistic-Laplace GP | No accuracy gain, iterative solve |
 | Duels in the default flow | Least information per second in every scenario |
-| Greedy selection | Most likes per card (37%), worst ranking (AUC 0.57) — it never finds a second taste |
-| UCB, BALD | Within noise of Thompson sampling on accuracy, 2–3× the compute, one more constant to tune |
+| Greedy selection | Most likes per card (37%), worst ranking (AUC 0.57): it never finds a second taste |
+| UCB, BALD | Within noise of Thompson sampling on accuracy, 2 to 3× the compute, one more constant to tune |
 | Category-centred or "content-removed" embeddings | Worse outcomes despite better proxy scores |
 | DINOv2, CLIP ViT-B/32 | Behind SigLIP 2 on every encoder-independent test |
-| Vector database at this scale | 3,382 × 64 floats is 0.9 MB; brute force is 12–40 ms |
+| Vector database at this scale | 3,382 × 64 floats is 0.9 MB; brute force is 12 to 40 ms |
 | Fine-tuning an embedding | No preference data yet; frozen embeddings plus a per-user model need none |
 
 ## Latency
@@ -140,8 +139,8 @@ Engine time on a 2019 laptop CPU (i5-10210U, single thread, brute-force scoring 
 | 3,382 | 7 | 24 ms | 12 ms | 15 ms |
 | 3,382 | 47 | 36 ms | 16 ms | 18 ms |
 | 3,382 | 107 | 64 ms | 21 ms | 24 ms |
-| 33,820 | 47 | 104 ms | 117 ms | — |
-| 101,460 | 47 | 245 ms | 351 ms | — |
+| 33,820 | 47 | 104 ms | 117 ms | n/a |
+| 101,460 | 47 | 245 ms | 351 ms | n/a |
 
 Image embedding is offline: SigLIP 2 base runs at about 1.6 images/s on this CPU, which is the only
 reason anything in this project was slow to build. Nothing in the request path touches a model.
@@ -193,7 +192,7 @@ the profile than without it. The `/api/log` sink already receives every interact
    acquisition rules, as the largest remaining win.
 2. **Measured interaction costs** in place of assumed ones, then re-derive the default flow.
 3. **Implicit signals:** dwell time, detail opens, saves to a project, as low-weight observations.
-4. **Per-project profiles** sharing a per-designer prior — a designer's taste and a client's brief
+4. **Per-project profiles** sharing a per-designer prior: a designer's taste and a client's brief
    are different things.
 5. **A stronger encoder** (SigLIP 2 so400m, or DINOv3 subject to its licence) evaluated with the
    same harness, and a small human-labelled set of style-similarity triplets to validate the space.
@@ -203,7 +202,7 @@ the profile than without it. The `/api/log` sink already receives every interact
 
 ```bash
 npm install
-npm run dev            # http://localhost:3000 — the index in data/index is committed
+npm run dev            # http://localhost:3000 (the index in data/index is committed)
 npm test               # engine unit tests (posterior, sampling, replay, selection, clustering)
 npm run sim -- model   # any experiment: representation | model | acquisition | duels | interaction
                        #   grids | pessimistic | diversity | noise | tune | latency
