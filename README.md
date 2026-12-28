@@ -1,12 +1,11 @@
-# Grain — learning a designer's taste from what they react to
+# Grain learning a designer's taste from what they react to
 
 A working prototype of visual preference discovery for a furniture and design catalog. You react to
-real pieces — pick from a moodboard, swipe, or choose between two — and the system builds a taste
+real pieces pick from a moodboard, swipe, or choose between two and the system builds a taste
 profile you can inspect, edit, and browse the catalog through. Nothing in the engine knows a style
 name, a period, or a material: it sees one vector per image and a log of what you did.
 
-- **Live demo:** _add link_
-- **Walkthrough video:** _add link_
+
 - **The evidence, rendered:** the `/lab` page of the demo shows every experiment below as charts.
 
 ![The four screens: moodboard, swipe, profile, explore](docs/screens.png)
