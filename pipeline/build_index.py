@@ -448,8 +448,16 @@ def cmd_export(args):
     lo, hi = np.quantile(xy, 0.005, axis=0), np.quantile(xy, 0.995, axis=0)
     xy = np.clip((xy - lo) / (hi - lo), 0, 1) * 0.94 + 0.03
 
+    def plain(key, v):
+        """Source metadata uses en and em dashes freely; the product shows plain punctuation."""
+        if not isinstance(v, str):
+            return v
+        spaced = ", " if key == "title" else " to "
+        return v.replace(" \u2014 ", ", ").replace(" \u2013 ", spaced).replace("\u2014", "-").replace("\u2013", "-")
+
     items = []
     for i, c in enumerate(cat):
+        c = {k: plain(k, v) for k, v in c.items()}
         items.append({
             "i": i, "id": c["id"], "title": c["title"], "maker": c.get("maker"), "date": c.get("date"), "year": c.get("year"),
             "category": c["category"], "materials": c.get("materials"), "origin": c.get("origin"), "dims": c.get("dims"),
