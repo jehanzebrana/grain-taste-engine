@@ -1,0 +1,145 @@
+{
+ "spaces": {
+  "clip-raw": {
+   "category_purity@10": 0.7266114725014784,
+   "domain_purity@10": 0.9945002956830278,
+   "maker_xcat_mAP": 0.05027362322721345,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.17198690265696584,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.19288451012588942,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "dinov2-raw": {
+   "category_purity@10": 0.82193968066233,
+   "domain_purity@10": 0.9723536369012419,
+   "maker_xcat_mAP": 0.031975217039233374,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.11801235093979867,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.1810071154898741,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "siglip2-raw": {
+   "category_purity@10": 0.8222649319929036,
+   "domain_purity@10": 0.9990242460082791,
+   "maker_xcat_mAP": 0.10124642764220013,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.2795805528647638,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.27892720306513413,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "siglip2-cat": {
+   "category_purity@10": 0.7052631578947368,
+   "domain_purity@10": 0.9955351862803075,
+   "maker_xcat_mAP": 0.13680683096632648,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.2971974198279531,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.30158730158730157,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "siglip2-catdom": {
+   "category_purity@10": 0.6422235363690124,
+   "domain_purity@10": 0.9843583678296866,
+   "maker_xcat_mAP": 0.1334313210011714,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.24605909467557024,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.30038314176245207,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "dinov2-catdom": {
+   "category_purity@10": 0.806327616794796,
+   "domain_purity@10": 0.9268480189237138,
+   "maker_xcat_mAP": 0.05623783438462702,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.09659892653773411,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.1942528735632184,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "clip-catdom": {
+   "category_purity@10": 0.570254287403903,
+   "domain_purity@10": 0.9477232406859846,
+   "maker_xcat_mAP": 0.052473242867583876,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.11972217428776906,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.19326765188834155,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "siglip2-minus-dino": {
+   "category_purity@10": 0.43894145476049673,
+   "domain_purity@10": 0.9421052631578948,
+   "maker_xcat_mAP": 0.08000661741981456,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.16628971597180667,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.23185550082101808,
+   "period_xcat_chance": 0.10555301700120967
+  },
+  "siglip2+dinov2-catdom": {
+   "category_purity@10": 0.7733885274985216,
+   "domain_purity@10": 0.9653755174452986,
+   "maker_xcat_mAP": 0.11620422589497159,
+   "maker_xcat_chance": 0.0015052578997120547,
+   "maker_queries": 224,
+   "brand_xcat_mAP": 0.17804428579932108,
+   "brand_xcat_chance": 0.05753688861303715,
+   "brand_queries": 1346,
+   "period_xcat_p@10": 0.269896004378763,
+   "period_xcat_chance": 0.10555301700120967
+  }
+ },
+ "timing": {
+  "siglip2": {
+   "model": "google/siglip2-base-patch16-256",
+   "dim": 768,
+   "images": 1171,
+   "images_per_sec": 1.63,
+   "images_per_sec_forward_only": 1.68,
+   "batch_size": 16,
+   "threads": 4,
+   "device": "cpu"
+  },
+  "dinov2": {
+   "model": "facebook/dinov2-base",
+   "dim": 768,
+   "images": 1171,
+   "images_per_sec": 1.34,
+   "images_per_sec_forward_only": 1.4,
+   "batch_size": 16,
+   "threads": 4,
+   "device": "cpu"
+  },
+  "clip": {
+   "model": "openai/clip-vit-base-patch32",
+   "dim": 512,
+   "images": 1171,
+   "images_per_sec": 5.75,
+   "images_per_sec_forward_only": 6.85,
+   "batch_size": 16,
+   "threads": 4,
+   "device": "cpu"
+  }
+ },
+ "n": 3382
+}
