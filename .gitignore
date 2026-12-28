@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/emb/
+.env*
+.vercel
+next-env.d.ts
+tsconfig.tsbuildinfo
+data/lab/logs/
+AGENTS.md
