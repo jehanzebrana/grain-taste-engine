@@ -83,7 +83,7 @@ export function Filters({ settings, onChange, categories, modes }: FiltersProps)
         <legend className="meta flex w-full justify-between">
           <span>Era</span>
           <span className="text-ink">
-            {fromLabel} – {toLabel}
+            {fromLabel} to {toLabel}
           </span>
         </legend>
         <div className="relative mt-1 h-6">

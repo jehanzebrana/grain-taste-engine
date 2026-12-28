@@ -1,7 +1,7 @@
 import type { Item } from "../lib/types";
 import type { Space } from "./model";
 
-/** Open-vocabulary descriptors: per-item z-scores of image–text similarity, quantised to int8 (z × 32). */
+/** Open-vocabulary descriptors: per-item z-scores of image-text similarity, quantised to int8 (z × 32). */
 export interface Vocab {
   terms: { term: string; group: string }[];
   /** n × T, row-major. */

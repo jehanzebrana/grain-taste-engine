@@ -32,7 +32,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Grain — find your eye", template: "%s — Grain" },
+  title: { default: "Grain: find your eye", template: "%s | Grain" },
   description:
     "A visual way for interior designers to discover and articulate their taste: react to real pieces, watch a profile form, then browse the catalog through it.",
 };

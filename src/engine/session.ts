@@ -1,7 +1,7 @@
 /**
  * Turns an interaction log into answers: what to ask next, what the profile
  * looks like, and which pieces to recommend. Pure functions of (index, log,
- * edits) — the API routes are thin wrappers around these.
+ * edits): the API routes are thin wrappers around these.
  */
 import type {
   Ask,
@@ -49,8 +49,8 @@ export interface PolicyConfig {
 /**
  * Defaults chosen from the experiments in sim/ (see the Lab page for the evidence):
  * moodboards teach the model fastest per second of attention, so the session opens
- * with four of them — one spread across the whole catalog, then three that mix
- * confident guesses with deliberate exploration — and hands over to single-card
+ * with four of them: one spread across the whole catalog, then three that mix
+ * confident guesses with deliberate exploration, and hands over to single-card
  * swipes for refinement. Duels learned slowest in every scenario tested, so they
  * are offered as a mode the designer can choose, not part of the default flow.
  */
@@ -74,7 +74,7 @@ export interface State {
   index: Index;
   events: TasteEvent[];
   post: Posterior;
-  /** Posterior mean with profile edits applied — the score used everywhere user-facing. */
+  /** Posterior mean with profile edits applied: the score used everywhere user-facing. */
   mean: Float32Array;
   modes: ModeFit[];
   seen: Set<number>;
@@ -264,9 +264,9 @@ export function describe(index: Index, weighted: [number, number][], k: number, 
 const ERAS: [string, number, number][] = [
   ["Before 1700", -Infinity, 1700],
   ["1700s", 1700, 1800],
-  ["1800–1849", 1800, 1850],
-  ["1850–1899", 1850, 1900],
-  ["1900–1949", 1900, 1950],
+  ["1800-1849", 1800, 1850],
+  ["1850-1899", 1850, 1900],
+  ["1900-1949", 1900, 1950],
   ["1950 on", 1950, Infinity],
 ];
 function eraOf(it: Item): string {

@@ -3,7 +3,7 @@
  *
  * The backend is stateless: the client owns the interaction log (`TasteEvent[]`)
  * and sends it with every request. A session is at most a few hundred events, so
- * the whole posterior is recomputed from scratch in a few milliseconds — there
+ * the whole posterior is recomputed from scratch in a few milliseconds: there
  * is no server-side session to lose, replay is trivial, and any event can be
  * undone by simply dropping it from the log.
  */
@@ -61,7 +61,7 @@ export interface Edits {
 export interface Progress {
   /** Number of explicit judgements so far. */
   n: number;
-  /** 0..1 — how settled the recommendations are (top-k stability between steps). */
+  /** 0..1: how settled the recommendations are (top-k stability between steps). */
   confidence: number;
   /** Predict-then-observe accuracy: did the model call each reaction before it happened? */
   prequential: { n: number; correct: number; recent: number | null };

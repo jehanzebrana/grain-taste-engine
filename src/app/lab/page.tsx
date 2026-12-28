@@ -139,7 +139,7 @@ export default function LabPage() {
     const o30 = or(m, alpha, 0, "meta@30");
     const o100 = or(m, alpha, 0, "meta@100");
     const sim = simAt(key);
-    return [label, s ? f2(s.maker_xcat_mAP) : "–", s ? pct(s["period_xcat_p@10"]) : "–", s ? pct(s["category_purity@10"]) : "–", o30 ? f2(o30) : "–", o100 ? f2(o100) : "–", sim !== undefined ? f2(sim) : "–"];
+    return [label, s ? f2(s.maker_xcat_mAP) : "n/a", s ? pct(s["period_xcat_p@10"]) : "n/a", s ? pct(s["category_purity@10"]) : "n/a", o30 ? f2(o30) : "n/a", o100 ? f2(o100) : "n/a", sim !== undefined ? f2(sim) : "n/a"];
   };
 
   return (
@@ -167,7 +167,7 @@ export default function LabPage() {
               Vision models run once per image, offline. The live engine is a stateless function of{" "}
               <strong>(precomputed index, your interaction log)</strong>: the browser owns the log and sends it with every
               request, and the server rebuilds the full posterior from scratch each time. A session is at most a
-              few hundred events, so that costs tens of milliseconds even on a laptop CPU — and it means there is no session
+              few hundred events, so that costs tens of milliseconds even on a laptop CPU. It also means there is no session
               store to lose, any reaction can be undone by deleting a line, and every request is reproducible.
             </p>
             <p>
@@ -196,9 +196,9 @@ export default function LabPage() {
               representation the engine never touches:
             </p>
             <ul className="list-disc space-y-1 pl-5">
-              <li><strong>Metadata tastes</strong> — a hidden rule over period, maker, origin and material text (&ldquo;gilded, 1700–1750&rdquo;), one to three rules per person.</li>
-              <li><strong>Visual tastes</strong> — neighbourhoods around prototype pieces in DINOv2 space, a different model family.</li>
-              <li><strong>Brief tastes</strong> — written briefs scored by OpenAI CLIP&rsquo;s text encoder, a third family.</li>
+              <li><strong>Metadata tastes</strong>: a hidden rule over period, maker, origin and material text (&ldquo;gilded, 1700 to 1750&rdquo;), one to three rules per person.</li>
+              <li><strong>Visual tastes</strong>: neighbourhoods around prototype pieces in DINOv2 space, a different model family.</li>
+              <li><strong>Brief tastes</strong>: written briefs scored by OpenAI CLIP&rsquo;s text encoder, a third family.</li>
             </ul>
             <p>
               Simulated people are inconsistent on purpose: they accept about 88% of what fits and a small share
@@ -229,7 +229,7 @@ export default function LabPage() {
               <strong>The surprise:</strong> image embeddings are dominated by what an object is, so I expected that
               subtracting each category&rsquo;s mean (&ldquo;chair-ness&rdquo;) would let taste transfer between chairs
               and tables. On the neighbour statistics it did exactly that. But in simulated sessions it made the
-              engine <em>worse</em> — object type turns out to be part of many tastes, and removing it throws signal
+              engine <em>worse</em>: object type turns out to be part of many tastes, and removing it throws signal
               away. The proxy metric and the outcome metric disagreed; I shipped what the outcome metric said.
               Removing DINOv2-predictable content from SigLIP 2 (after StyleDecoupler) was worse still.
             </p>
@@ -243,7 +243,7 @@ export default function LabPage() {
             repRow("SigLIP 2, category-centred", "siglip2-cat", "siglip2", 1),
             repRow("CLIP ViT-B/32", "clip-raw", "clip", 0),
             repRow("DINOv2-B", "dinov2-raw", "dinov2", 0),
-            ["SigLIP 2 minus DINOv2 content", rep ? f2(rep.spaces["siglip2-minus-dino"].maker_xcat_mAP) : "–", rep ? pct(rep.spaces["siglip2-minus-dino"]["period_xcat_p@10"]) : "–", rep ? pct(rep.spaces["siglip2-minus-dino"]["category_purity@10"]) : "–", "–", "–", simAt("siglip2-minus-dino") !== undefined ? f2(simAt("siglip2-minus-dino")!) : "–"],
+            ["SigLIP 2 minus DINOv2 content", rep ? f2(rep.spaces["siglip2-minus-dino"].maker_xcat_mAP) : "n/a", rep ? pct(rep.spaces["siglip2-minus-dino"]["period_xcat_p@10"]) : "n/a", rep ? pct(rep.spaces["siglip2-minus-dino"]["category_purity@10"]) : "n/a", "n/a", "n/a", simAt("siglip2-minus-dino") !== undefined ? f2(simAt("siglip2-minus-dino")!) : "n/a"],
           ]}
           note="All spaces are PCA-64, unit-normalised. Neighbour statistics use museum makers and dates the engine never sees; chance for same-maker retrieval is 0.002. AUC columns: a kernel model given k random noiseless labels, metadata tastes only. Last column: full simulated sessions, metadata tastes only (the other two taste types would favour their own encoder)."
         />
@@ -259,7 +259,7 @@ export default function LabPage() {
                 The classic approach is relevance feedback (Rocchio): average what was liked, subtract what was
                 not, rank by similarity. A Bayesian linear model is the same idea with uncertainty. Both
                 describe taste as a single direction in embedding space, and both fall over when someone likes
-                two unrelated things — the average of a Shaker bench and a rococo mirror is neither.
+                two unrelated things: the average of a Shaker bench and a rococo mirror is neither.
               </p>
               <p>
                 <strong>Shipped: a Gaussian process with an RBF kernel</strong>, approximated by 256 random Fourier
@@ -286,7 +286,7 @@ export default function LabPage() {
           />
           <LineChart
             title="People with several tastes: share of their tastes found"
-            subtitle="Fraction of a person's 2–3 tastes represented in their top 20."
+            subtitle="Fraction of a person's 2 to 3 tastes represented in their top 20."
             x={model.checkpoints}
             xLabel="seconds of attention"
             series={lines(model, "modeRecall", [["GP · RBF kernel", "GP · RBF (shipped)"], ["Rocchio (relevance feedback)", "Rocchio"], ["Bayesian linear"]], "multi")}
@@ -302,8 +302,8 @@ export default function LabPage() {
           lede={
             <>
               <p>
-                Showing only the current best guesses (greedy) is the most pleasant session — the most likes
-                per card — and the worst teacher: it never finds a second taste. Pure uncertainty sampling
+                Showing only the current best guesses (greedy) is the most pleasant session, with the most likes
+                per card, and the worst teacher: it never finds a second taste. Pure uncertainty sampling
                 teaches well and feels like a quiz about furniture you dislike.
               </p>
               <p>
@@ -336,20 +336,20 @@ export default function LabPage() {
           lede={
             <>
               <p>
-                I expected a three-act flow — moodboard, then pairwise duels to sharpen, then swipes — to win, and
+                I expected a three-act flow (moodboard, then pairwise duels to sharpen, then swipes) to win, and
                 built it first. The simulations disagreed. Per second of attention, <strong>picking from a board of
                 twelve</strong> was the most efficient interaction at every checkpoint, and <strong>duels were the
                 least</strong>: a duel costs more than a swipe and returns one relative bit, usually between two
                 pieces the person does not care for.
               </p>
               <p>
-                That ranking leans on my assumed costs, so I re-ran it under a pessimistic view of moodboards —
+                That ranking leans on my assumed costs, so I re-ran it under a pessimistic view of moodboards:
                 1.3 s per tile instead of 0.8 s, and a quarter of tiles simply overlooked. Moodboards then{" "}
                 <strong>tie</strong> with swipes instead of beating them. Duels lose either way.
               </p>
               <p>
-                <strong>Shipped:</strong> four moodboards — the first spread across the whole catalog, the next three half
-                confident guesses and half Thompson-sampled exploration — then single-card swipes, where details
+                <strong>Shipped:</strong> four moodboards (the first spread across the whole catalog, the next three half
+                confident guesses and half Thompson-sampled exploration), then single-card swipes, where details
                 are legible and the result does not depend on the cost assumption. Duels remain one tap away for
                 people who like them. Every reaction is logged with its real duration, so the first week of real
                 usage replaces the assumed costs with measured ones.
@@ -379,7 +379,7 @@ export default function LabPage() {
                 a.name.replace("moodboards · ", "").replace("ts-batch", "Thompson draws only").replace("dpp", "confident guesses, DPP-spread").replace("mixed", "half and half").replace("random", "random tiles"),
                 f2(a.all.curves.p20[AT]), f2(a.all.curves.auc[AT]), pct(a.multi.curves.modeRecall[AT]), pct(a.all.likeRate),
               ])}
-              note="Random boards rank the whole catalog as well as adaptive ones — the gain from moodboards is throughput. Adaptive boards matter for the top of the ranking and for how often a board contains something you like, which is what keeps a person going."
+              note="Random boards rank the whole catalog as well as adaptive ones: the gain from moodboards is throughput. Adaptive boards matter for the top of the ranking and for how often a board contains something you like, which is what keeps a person going."
             />
           )}
           {duels && (
@@ -401,7 +401,7 @@ export default function LabPage() {
               <p>
                 Designers hold several aesthetics at once. The kernel model keeps them apart in the scores; the
                 profile makes them visible. Following Pinterest&rsquo;s PinnerSage, positive reactions are clustered
-                and each cluster is represented by a <strong>medoid</strong> — a real piece — never an average. The
+                and each cluster is represented by a <strong>medoid</strong>, a real piece, never an average. The
                 number of facets is not fixed: clustering stops at a distance threshold, with a cap of four,
                 because a two-minute session cannot support more.
               </p>
@@ -426,7 +426,7 @@ export default function LabPage() {
           }
         >
           <Table
-            head={["Variant (shipped policy otherwise)", "P@20, as shown", "Tastes found (multi)", "List diversity", "Facets found: 1-taste people", "2–3-taste people"]}
+            head={["Variant (shipped policy otherwise)", "P@20, as shown", "Tastes found (multi)", "List diversity", "Facets found: 1-taste people", "2 to 3-taste people"]}
             rows={div.arms.map((a) => [a.name, f2(a.all.curves.p20div[AT]), pct(a.multi.curves.modeRecall[AT]), f2(a.all.curves.ild20[AT]), a.single.curves.modesFound[AT].toFixed(1), a.multi.curves.modesFound[AT].toFixed(1)])}
             note="After 60 s. A good facet threshold reports about one facet for single-taste people and two to three for the others."
           />
@@ -440,7 +440,7 @@ export default function LabPage() {
           lede={
             <p>
               Real reactions are noisy: mood, fatigue, a photograph that flatters. The same comparison at three
-              levels of inconsistency — from nearly deterministic to a person who accepts a fair share of what
+              levels of inconsistency, from nearly deterministic to a person who accepts a fair share of what
               they do not like and passes on a fair share of what they do. The ordering of methods holds, and
               the gap narrows as the signal itself disappears.
             </p>
@@ -461,23 +461,23 @@ export default function LabPage() {
           lede={
             <>
               <p>
-                Measured on a 2019 laptop CPU (single thread, no GPU, no index structure — every item is scored
+                Measured on a 2019 laptop CPU (single thread, no GPU, no index structure: every item is scored
                 by brute force). At this catalog size nothing needs a vector database: the whole index is
-                under 3 MB and a request is a handful of matrix–vector products.
+                under 3 MB and a request is a handful of matrix-vector products.
               </p>
               <p>
                 Cost grows linearly with catalog size, so brute force is comfortable into the hundreds of
                 thousands. Beyond that, the plan is retrieval then re-rank: one approximate-nearest-neighbour
                 query per facet medoid and per Thompson draw (pgvector HNSW with <code>halfvec</code> if the
                 catalog lives in Postgres; Qdrant if filters are heavy), then the exact model on a few thousand
-                candidates — the engine already scores Thompson draws on a candidate slice for this reason.
+                candidates. The engine already scores Thompson draws on a candidate slice for this reason.
               </p>
             </>
           }
         >
           <Table
             head={["Catalog", "Events in log", "Next question p50 / p95", "Recommendations p50 / p95", "Profile p50 / p95"]}
-            rows={latency.rows.map((r) => [r.catalog.toLocaleString("en-US"), r.events, `${r.next.p50} / ${r.next.p95} ms`, `${r.recs.p50} / ${r.recs.p95} ms`, r.profile ? `${r.profile.p50} / ${r.profile.p95} ms` : "–"])}
+            rows={latency.rows.map((r) => [r.catalog.toLocaleString("en-US"), r.events, `${r.next.p50} / ${r.next.p95} ms`, `${r.recs.p50} / ${r.recs.p95} ms`, r.profile ? `${r.profile.p50} / ${r.profile.p95} ms` : "n/a"])}
             note="Engine time only, excluding network. Larger catalogs are the real embeddings tiled with small perturbations."
           />
         </Section>
@@ -503,12 +503,12 @@ export default function LabPage() {
             </p>
             <p>
               <strong>No population prior.</strong> Every session starts from zero. With real usage, the cheapest large
-              win is an empirical-Bayes prior over the weights learned from everyone else&rsquo;s sessions — the
+              win is an empirical-Bayes prior over the weights learned from everyone else&rsquo;s sessions: the
               event log is already the training set.
             </p>
             <p>
               <strong>Descriptors are a reading aid, not the model.</strong> The words on the profile come from
-              image–text similarity against an open vocabulary and are used only to describe and to steer. They
+              image-text similarity against an open vocabulary and are used only to describe and to steer. They
               are sometimes wrong in the way a caption can be wrong.
             </p>
           </>

@@ -4,7 +4,7 @@
  * A designer's taste is a latent utility function f over pieces. We put a
  * Gaussian-process prior on f, expressed in weight space: f(x) = φ(x)·w with
  * w ~ N(0, I), where φ is either the embedding itself (linear kernel), random
- * Fourier features (RBF kernel — lets the model hold several unrelated tastes
+ * Fourier features (RBF kernel: lets the model hold several unrelated tastes
  * at once), or a blend of the two.
  *
  * Every interaction becomes a noisy linear observation of w:
@@ -310,7 +310,7 @@ export function scoreSome(space: Space, w: Float32Array, items: number[], prior:
 /**
  * One exact posterior sample of w via Matheron's rule (pathwise conditioning):
  * draw from the prior, then correct by the residual it leaves on the data.
- * Cost is O(n² + nm) — no m×m covariance is ever formed.
+ * Cost is O(n² + nm): no m×m covariance is ever formed.
  */
 export function sampleWeights(post: Posterior, rng: RNG): Float32Array {
   const { n, A, L, y, r } = post;
@@ -370,7 +370,7 @@ export function covariance(post: Posterior, i: number, j: number, vi: Float64Arr
  * No refitting is needed. Row k of the Cholesky factor is L_k⁻¹ k_k (the new
  * observation's kernel column, whitened by everything before it), and
  * z = L⁻¹y is shared by every prefix, so the prediction for observation k from
- * observations 0..k-1 is the dot product L[k, :k] · z[:k] — O(n) each.
+ * observations 0..k-1 is the dot product L[k, :k] · z[:k]: O(n) each.
  * (Exact for the Gaussian likelihood; for logistic it replays the final
  * pseudo-observations, a close approximation.)
  */
@@ -390,7 +390,7 @@ export function prequential(post: Posterior): { ev: number; correct: boolean; ma
 }
 
 /**
- * Posterior-mean weights as they stood after only the first `p` observations —
+ * Posterior-mean weights as they stood after only the first `p` observations,
  * again free, from the leading block of the factorisation already computed.
  */
 export function prefixWeights(post: Posterior, p: number): Float32Array {

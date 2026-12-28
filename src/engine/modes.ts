@@ -3,7 +3,7 @@
  *
  * A designer rarely has one taste. Following PinnerSage (Pal et al., KDD 2020)
  * we cluster the pieces a user responded to positively and summarise every
- * cluster by a medoid — a real piece, not an averaged vector that may sit
+ * cluster by a medoid: a real piece, not an averaged vector that may sit
  * between two styles and resemble neither. The number of facets is not fixed:
  * agglomeration stops at a distance threshold, with a small cap because a
  * session only contains a few dozen positives.

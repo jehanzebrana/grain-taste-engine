@@ -13,7 +13,7 @@ export class RNG {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
-  /** Standard normal (Box–Muller). */
+  /** Standard normal (Box-Muller). */
   normal(): number {
     if (this.spare !== null) {
       const v = this.spare;
@@ -39,7 +39,7 @@ export class RNG {
   }
 }
 
-/** Stable 32-bit hash of a string/number sequence — used to seed per-request randomness. */
+/** Stable 32-bit hash of a string/number sequence: used to seed per-request randomness. */
 export function hashSeed(parts: (number | string)[]): number {
   let h = 2166136261;
   for (const p of parts) {
@@ -105,7 +105,7 @@ export function dotRows(a: Float32Array, i: number, b: Float32Array, j: number, 
   return s;
 }
 
-/** Standard normal CDF (Abramowitz–Stegun 7.1.26, |err| < 1.5e-7). */
+/** Standard normal CDF (Abramowitz-Stegun 7.1.26, |err| < 1.5e-7). */
 export function normCdf(x: number): number {
   const t = 1 / (1 + 0.3275911 * Math.abs(x) * Math.SQRT1_2);
   const y =
