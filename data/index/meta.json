@@ -1,0 +1,350 @@
+{
+ "n": 3382,
+ "d": 64,
+ "space": "siglip2-raw",
+ "features": {
+  "kind": "rff",
+  "m": 256,
+  "lengthscale": 1.0,
+  "linearShare": 0,
+  "seed": 1
+ },
+ "vocab": [
+  {
+   "term": "oak",
+   "group": "material"
+  },
+  {
+   "term": "walnut",
+   "group": "material"
+  },
+  {
+   "term": "mahogany",
+   "group": "material"
+  },
+  {
+   "term": "ebonised wood",
+   "group": "material"
+  },
+  {
+   "term": "pine",
+   "group": "material"
+  },
+  {
+   "term": "bamboo",
+   "group": "material"
+  },
+  {
+   "term": "cane & rattan",
+   "group": "material"
+  },
+  {
+   "term": "wicker",
+   "group": "material"
+  },
+  {
+   "term": "leather",
+   "group": "material"
+  },
+  {
+   "term": "velvet",
+   "group": "material"
+  },
+  {
+   "term": "linen",
+   "group": "material"
+  },
+  {
+   "term": "patterned textile",
+   "group": "material"
+  },
+  {
+   "term": "brass",
+   "group": "material"
+  },
+  {
+   "term": "bronze",
+   "group": "material"
+  },
+  {
+   "term": "wrought iron",
+   "group": "material"
+  },
+  {
+   "term": "chrome",
+   "group": "material"
+  },
+  {
+   "term": "brushed steel",
+   "group": "material"
+  },
+  {
+   "term": "glass",
+   "group": "material"
+  },
+  {
+   "term": "marble",
+   "group": "material"
+  },
+  {
+   "term": "stone",
+   "group": "material"
+  },
+  {
+   "term": "ceramic",
+   "group": "material"
+  },
+  {
+   "term": "plastic",
+   "group": "material"
+  },
+  {
+   "term": "gilding",
+   "group": "material"
+  },
+  {
+   "term": "lacquer",
+   "group": "material"
+  },
+  {
+   "term": "curved",
+   "group": "form"
+  },
+  {
+   "term": "angular",
+   "group": "form"
+  },
+  {
+   "term": "geometric",
+   "group": "form"
+  },
+  {
+   "term": "organic",
+   "group": "form"
+  },
+  {
+   "term": "slender",
+   "group": "form"
+  },
+  {
+   "term": "chunky",
+   "group": "form"
+  },
+  {
+   "term": "monolithic",
+   "group": "form"
+  },
+  {
+   "term": "low-slung",
+   "group": "form"
+  },
+  {
+   "term": "tall & narrow",
+   "group": "form"
+  },
+  {
+   "term": "symmetrical",
+   "group": "form"
+  },
+  {
+   "term": "asymmetrical",
+   "group": "form"
+  },
+  {
+   "term": "cantilevered",
+   "group": "form"
+  },
+  {
+   "term": "tapered legs",
+   "group": "form"
+  },
+  {
+   "term": "turned legs",
+   "group": "form"
+  },
+  {
+   "term": "cabriole legs",
+   "group": "form"
+  },
+  {
+   "term": "rectilinear",
+   "group": "form"
+  },
+  {
+   "term": "rounded",
+   "group": "form"
+  },
+  {
+   "term": "open frame",
+   "group": "form"
+  },
+  {
+   "term": "boxy",
+   "group": "form"
+  },
+  {
+   "term": "sculptural",
+   "group": "form"
+  },
+  {
+   "term": "carved",
+   "group": "surface"
+  },
+  {
+   "term": "inlaid",
+   "group": "surface"
+  },
+  {
+   "term": "painted",
+   "group": "surface"
+  },
+  {
+   "term": "glossy",
+   "group": "surface"
+  },
+  {
+   "term": "matte",
+   "group": "surface"
+  },
+  {
+   "term": "raw & unfinished",
+   "group": "surface"
+  },
+  {
+   "term": "weathered",
+   "group": "surface"
+  },
+  {
+   "term": "tufted",
+   "group": "surface"
+  },
+  {
+   "term": "woven",
+   "group": "surface"
+  },
+  {
+   "term": "smooth",
+   "group": "surface"
+  },
+  {
+   "term": "ornamented",
+   "group": "surface"
+  },
+  {
+   "term": "plain",
+   "group": "surface"
+  },
+  {
+   "term": "dark",
+   "group": "colour"
+  },
+  {
+   "term": "pale",
+   "group": "colour"
+  },
+  {
+   "term": "warm wood tones",
+   "group": "colour"
+  },
+  {
+   "term": "black",
+   "group": "colour"
+  },
+  {
+   "term": "white",
+   "group": "colour"
+  },
+  {
+   "term": "grey",
+   "group": "colour"
+  },
+  {
+   "term": "red",
+   "group": "colour"
+  },
+  {
+   "term": "blue",
+   "group": "colour"
+  },
+  {
+   "term": "green",
+   "group": "colour"
+  },
+  {
+   "term": "gold",
+   "group": "colour"
+  },
+  {
+   "term": "earthy",
+   "group": "colour"
+  },
+  {
+   "term": "colourful",
+   "group": "colour"
+  },
+  {
+   "term": "minimal",
+   "group": "character"
+  },
+  {
+   "term": "opulent",
+   "group": "character"
+  },
+  {
+   "term": "rustic",
+   "group": "character"
+  },
+  {
+   "term": "industrial",
+   "group": "character"
+  },
+  {
+   "term": "playful",
+   "group": "character"
+  },
+  {
+   "term": "austere",
+   "group": "character"
+  },
+  {
+   "term": "delicate",
+   "group": "character"
+  },
+  {
+   "term": "robust",
+   "group": "character"
+  },
+  {
+   "term": "handmade",
+   "group": "character"
+  },
+  {
+   "term": "machine-made",
+   "group": "character"
+  },
+  {
+   "term": "formal",
+   "group": "character"
+  },
+  {
+   "term": "casual",
+   "group": "character"
+  },
+  {
+   "term": "cosy",
+   "group": "character"
+  },
+  {
+   "term": "architectural",
+   "group": "character"
+  },
+  {
+   "term": "futuristic",
+   "group": "character"
+  },
+  {
+   "term": "antique",
+   "group": "character"
+  }
+ ]
+}
