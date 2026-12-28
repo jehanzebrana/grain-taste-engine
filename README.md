@@ -5,7 +5,7 @@ real pieces pick from a moodboard, swipe, or choose between two and the system b
 profile you can inspect, edit, and browse the catalog through. Nothing in the engine knows a style
 name, a period, or a material: it sees one vector per image and a log of what you did.
 
-
+- **Live demo:** https://grain-taste-engine.vercel.app
 - **The evidence, rendered:** the `/lab` page of the demo shows every experiment below as charts.
 
 ![The four screens: moodboard, swipe, profile, explore](docs/screens.png)
