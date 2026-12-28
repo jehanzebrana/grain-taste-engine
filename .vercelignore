@@ -1,0 +1,10 @@
+/.venv
+/node_modules
+/.next
+/data/raw
+/data/emb
+/data/sim
+/data/lab/logs
+/pipeline
+/sim
+/docs
