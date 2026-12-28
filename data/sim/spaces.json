@@ -1,0 +1,15 @@
+{
+ "n": 3382,
+ "d": 64,
+ "names": [
+  "clip-raw",
+  "dinov2-raw",
+  "siglip2-raw",
+  "siglip2-cat",
+  "siglip2-catdom",
+  "dinov2-catdom",
+  "clip-catdom",
+  "siglip2-minus-dino",
+  "siglip2+dinov2-catdom"
+ ]
+}
