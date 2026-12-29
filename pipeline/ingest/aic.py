@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 
 from common import FURNITURE_CATS, cached_json, clean, finish_museum, museum_category, period_cap
 
@@ -44,6 +45,27 @@ def search(types, q=None, max_results=1000):
     return out
 
 
+
+CENTURY = re.compile(r"(\d{1,2})(?:st|nd|rd|th)(?:\s*(?:-|\u2013|/|to|or)\s*(?:early |mid-?|late )?\d{1,2}(?:st|nd|rd|th))?[ -]century", re.I)
+
+
+def reconcile_year(date_text, year):
+    """Trust the century written in the display date when the API's start year contradicts it.
+
+    A few records carry a start year far from their own date text ("17th century" with 1800,
+    "12th century" with 12). For a span such as "4th-6th century" the first century counts.
+    BCE dates and texts without a century are left as given.
+    """
+    text = date_text or ""
+    if re.search(r"B\.?C|BCE", text):
+        return year
+    m = CENTURY.search(text)
+    if not m:
+        return year
+    start = (int(m.group(1)) - 1) * 100
+    return year if year is not None and start - 50 <= year <= start + 150 else start
+
+
 def normalise(a):
     if not a.get("is_public_domain") or not a.get("image_id"):
         return None
@@ -61,7 +83,7 @@ def normalise(a):
         return None
     if typ not in ("Furniture", "Furnishings") and cat in FURNITURE_CATS:
         return None      # e.g. a ceramic "table" centrepiece: furniture must be typed as such
-    year = a.get("date_start")
+    year = reconcile_year(a.get("date_display"), a.get("date_start"))
     if cat in ("lighting", "mirror") and (year is None or year < 1300):
         return None      # ancient oil lamps / bronze disc mirrors
     if cat == "other" and typ not in ("Furniture", "Furnishings", "Decorative Arts", "Metalwork"):
