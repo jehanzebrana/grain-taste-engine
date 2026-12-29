@@ -42,7 +42,11 @@ export function ModeSwitcher({ value, onChange }: ModeSwitcherProps) {
             aria-checked={active}
             tabIndex={active ? 0 : -1}
             title={option.hint}
-            onClick={() => onChange(option.value)}
+            onClick={(e) => {
+              onChange(option.value);
+              // A mouse or touch pick hands the arrow keys back to the stage; keyboard users keep roving focus.
+              if (e.detail > 0) e.currentTarget.blur();
+            }}
             className={`meta relative py-2 transition-colors hover:text-ink ${active ? "text-ink" : ""}`}
           >
             {option.label}
